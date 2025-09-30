@@ -20,7 +20,7 @@ class GameManager:
             f"Добро пожаловать в InnoWordle! У вас есть {self.game_engine.max_attempts} "
             f"попыток, чтобы отдагать слово длиной в {self.game_engine.word_len} букв."
         )
-        while True:
+        while self.game_engine.attempts > 0:
             guess = input(f"Введите слово (осталось попыток: {self.game_engine.attempts}): ")
             try:
                 result = self.game_engine.guess(guess)
@@ -33,3 +33,4 @@ class GameManager:
             except NoAttemptsLeftError:
                 print(f"Вы не угадали слово '{self.game_engine.word}'")
                 return
+        print(f"Вы не угадали слово '{self.game_engine.word}'")
