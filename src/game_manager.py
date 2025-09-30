@@ -1,4 +1,9 @@
-from src.exceptions import FormatError, UnknownWordError, WordLengthError
+from src.exceptions import (
+    FormatError,
+    NoAttemptsLeftError,
+    UnknownWordError,
+    WordLengthError,
+)
 from src.game import Game
 
 
@@ -15,7 +20,7 @@ class GameManager:
             f"Добро пожаловать в InnoWordle! У вас есть {self.game.max_attempts} "
             f"попыток, чтобы отдагать слово длиной в {self.game.word_len} букв."
         )
-        while self.game.attempts > 0:
+        while True:
             guess = input(f"Введите слово (осталось попыток: {self.game.attempts}): ")
             try:
                 result = self.game.guess(guess)
@@ -25,4 +30,6 @@ class GameManager:
                     return
             except (WordLengthError, FormatError, UnknownWordError) as e:
                 print(e)
-        print(f"Вы не угадали слово '{self.game.word}'")
+            except NoAttemptsLeftError:
+                print(f"Вы не угадали слово '{self.game.word}'")
+                return
