@@ -6,10 +6,9 @@ from src.exceptions import FormatError, UnknownWordError, WordLengthError
 class WordChecker:
     """Class for checking the guessed words."""
 
-    def __init__(self,
-                 correct_word : str,
-                 word_list : list[str],
-                 word_len : int = 5) -> None:
+    def __init__(
+        self, correct_word: str, word_list: list[str], word_len: int = 5
+    ) -> None:
         self.correct_word = correct_word.strip().lower()
         self.word_list = word_list
         self.word_len = word_len
