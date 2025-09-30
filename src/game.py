@@ -5,7 +5,7 @@ from src.word_checker import WordChecker
 from src.words import WORDS
 
 
-class Game:
+class GameEngine:
     """Class for managing the game logic and state."""
 
     def __init__(self, word_len: int = 5, max_attempts: int = 6) -> None:

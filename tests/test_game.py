@@ -1,18 +1,18 @@
 import pytest
 from unittest.mock import patch
 
-from src.game import Game
+from src.game import GameEngine
 from src.exceptions import NoAttemptsLeftError
 from src.word_checker import WordChecker
 
 
 @pytest.fixture
-def game():
-    return Game()
+def game_engine():
+    return GameEngine()
 
 
-def test_game_init(game) -> None:
-    """Check the initial parameters of the Game class."""
+def test_game_engine_init(game) -> None:
+    """Check the initial parameters of the GameEngine class."""
     assert game.word_len == 5
     assert game.max_attempts == 6
     assert game.attempts == 6
