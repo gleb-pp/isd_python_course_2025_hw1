@@ -9,7 +9,7 @@ class WordChecker:
     RUSSIAN_REGEX = r"^[а-яё]+$"
 
     def __init__(
-        self, correct_word: str, word_list: list[str], word_len: int = 5
+        self, correct_word: str, word_list: list[str], word_len: int | None = 5
     ) -> None:
         self.correct_word = correct_word.strip().lower()
         self.word_list = word_list

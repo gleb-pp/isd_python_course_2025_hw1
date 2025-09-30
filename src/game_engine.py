@@ -8,7 +8,7 @@ from src.words import WORDS
 class GameEngine:
     """Class for managing the game logic and state."""
 
-    def __init__(self, word_len: int = 5, max_attempts: int = 6) -> None:
+    def __init__(self, word_len: int | None = 5, max_attempts: int | None = 6) -> None:
         self.word_len = word_len
         self.max_attempts = max_attempts
         self.attempts = max_attempts
