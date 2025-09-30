@@ -6,6 +6,8 @@ from src.exceptions import FormatError, UnknownWordError, WordLengthError
 class WordChecker:
     """Class for checking the guessed words."""
 
+    RUSSIAN_REGEX = r"^[а-яё]+$"
+
     def __init__(
         self, correct_word: str, word_list: list[str], word_len: int = 5
     ) -> None:
@@ -18,7 +20,7 @@ class WordChecker:
         word = word.strip().lower()
         if len(word) != self.word_len:
             raise WordLengthError(self.word_len)
-        if not match(r"^[а-яё]+$", word):
+        if not match(self.RUSSIAN_REGEX, word):
             raise FormatError
         if word not in self.word_list:
             raise UnknownWordError
