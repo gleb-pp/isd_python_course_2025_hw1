@@ -8,10 +8,19 @@ from src.words import WORDS
 class GameEngine:
     """Class for managing the game logic and state."""
 
-    def __init__(self, word_len: int | None = 5, max_attempts: int | None = 6) -> None:
-        self.word_len = word_len
-        self.max_attempts = max_attempts
-        self.attempts = max_attempts
+    DEFAULT_WORD_LEN = 5
+    DEFAULT_MAX_ATTEMPTS = 6
+
+    def __init__(
+        self,
+        word_len: int | None = DEFAULT_WORD_LEN,
+        max_attempts: int | None = DEFAULT_MAX_ATTEMPTS,
+    ) -> None:
+        self.word_len = self.DEFAULT_WORD_LEN if word_len is None else word_len
+        self.max_attempts = (
+            self.DEFAULT_MAX_ATTEMPTS if max_attempts is None else max_attempts
+        )
+        self.attempts = self.max_attempts
 
     def generate_word(self) -> None:
         """Generate a random word from the word list."""

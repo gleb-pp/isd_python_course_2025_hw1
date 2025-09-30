@@ -10,9 +10,7 @@ from src.game_engine import GameEngine
 class GameManager:
     """Class for managing the game flow."""
 
-    def __init__(self,
-                 word_len: int | None = 5,
-                 max_attempts: int | None = 6) -> None:
+    def __init__(self, word_len: int | None = 5, max_attempts: int | None = 6) -> None:
         self.game_engine = GameEngine(word_len, max_attempts)
 
     def play(self) -> None:
