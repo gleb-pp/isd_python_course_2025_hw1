@@ -1,4 +1,4 @@
-line-length = 100
+line-length = 88
 indent-width = 4
 target-version = "py312"
 
@@ -19,7 +19,8 @@ ignore = [
     "RUF001", # Checks for ambiguous Unicode characters in strings.
     "RUF002", # Checks for ambiguous Unicode characters in docstrings.
     "RUF003", # Checks for ambiguous Unicode characters in comments.
-    "T201" # Print statements
+    "T201", # Print statements
+    "S311" # Random choice allowed
 ]
 
 [lint.per-file-ignores]
