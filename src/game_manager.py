@@ -29,7 +29,7 @@ class GameManager:
                     print("Вы угадали слово!")
                     return
             except (WordLengthError, FormatError, UnknownWordError) as e:
-                print(e)
+                print(str(e))
             except NoAttemptsLeftError:
                 print(f"Вы не угадали слово '{self.game.word}'")
                 return
