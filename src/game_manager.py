@@ -1,3 +1,4 @@
+from src.exceptions import FormatError, UnknownWordError, WordLengthError
 from src.game import Game
 
 
@@ -19,6 +20,6 @@ class GameManager:
                 if guess.strip().lower() == self.game.word:
                     print("Вы угадали слово!")
                     return
-            except ValueError as e:
+            except (WordLengthError, FormatError, UnknownWordError) as e:
                 print(e)
         print(f"Вы не угадали слово '{self.game.word}'")

@@ -1,6 +1,6 @@
 from re import match
 
-import src.exceptions
+from src.exceptions import FormatError, UnknownWordError, WordLengthError
 
 
 class WordChecker:
@@ -15,11 +15,11 @@ class WordChecker:
     def assert_format_validation(self, word: str) -> None:
         word = word.strip().lower()
         if len(word) != self.word_len:
-            raise src.exceptions.WordLengthError(self.word_len)
+            raise WordLengthError(self.word_len)
         if not match(r"^[а-яё]+$", word):
-            raise src.exceptions.FormatError
+            raise FormatError
         if word not in self.word_list:
-            raise src.exceptions.UnknownWordError
+            raise UnknownWordError
 
     def check_guess(self, guess: str) -> str:
 
