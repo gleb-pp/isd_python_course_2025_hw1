@@ -1,6 +1,5 @@
-if __name__ == "__main__":
-    for _ in range(6):
-        print("* * * * *")
-        user_guess = input("Напишите слово: ")
+from src.game_manager import GameManager
 
-    print("Вы не угадали слово: * * * * *")
+if __name__ == "__main__":
+    game_manager = GameManager()
+    game_manager.play()

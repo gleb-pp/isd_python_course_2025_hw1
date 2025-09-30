@@ -1,0 +1,21 @@
+from src.game import Game
+
+
+class GameManager():
+    def __init__(self, word_len=5, max_attempts=6):
+        self.game = Game(word_len, max_attempts)
+    
+    def play(self) -> None:
+        self.game.generate_word()
+        print(f"Добро пожаловать в InnoWordle! У вас есть {self.game.max_attempts} попыток, чтобы отдагать слово длиной в {self.game.word_len} букв.")
+        while self.game.attempts > 0:
+            guess = input(f"Введите слово (осталось попыток: {self.game.attempts}): ")
+            try:
+                result = self.game.guess(guess)
+                print(result)
+                if guess.strip().lower() == self.game.word:
+                    print("Вы угадали слово!")
+                    return
+            except ValueError as e:
+                print(e)
+        print(f"Вы не угадали слово '{self.game.word}'")
