@@ -4,7 +4,7 @@ from src.exceptions import (
     UnknownWordError,
     WordLengthError,
 )
-from src.game import GameEngine
+from src.game_engine import GameEngine
 
 
 class GameManager:
@@ -23,8 +23,8 @@ class GameManager:
         while self.game_engine.attempts > 0:
             guess = input(f"Введите слово (осталось попыток: {self.game_engine.attempts}): ")
             try:
-                result = self.game_engine.guess(guess)
-                print(result)
+                resulted_mask = self.game_engine.guess(guess)
+                print(resulted_mask)
                 if guess.strip().lower() == self.game_engine.word:
                     print("Вы угадали слово!")
                     return

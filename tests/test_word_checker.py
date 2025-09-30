@@ -51,17 +51,17 @@ def test_assert_format_validation_unknown_word(word_checker) -> None:
 
 def test_check_guess_correct(word_checker) -> None:
     """Check the mask of the correct word."""
-    result = word_checker.check_guess("книга")
-    assert result == "к н и г а "
+    resulted_mask = word_checker.check_guess("книга")
+    assert resulted_mask == "к н и г а "
 
 
 def test_check_guess_partial_match(word_checker) -> None:
     """Check the mask of the partially correct word."""
-    result = word_checker.check_guess("гонка")
-    assert result == "+г+ * +н+ +к+ а "
+    resulted_mask = word_checker.check_guess("гонка")
+    assert resulted_mask == "+г+ * +н+ +к+ а "
 
 
 def test_check_guess_no_match(word_checker) -> None:
     """Check the mask of the fully incorrect word."""
-    result = word_checker.check_guess("шторм")
-    assert result == "* * * * * "
+    resulted_mask = word_checker.check_guess("шторм")
+    assert resulted_mask == "* * * * * "

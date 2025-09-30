@@ -24,6 +24,6 @@ class GameEngine:
         if self.attempts <= 0:
             raise NoAttemptsLeftError
         self.wc.assert_format_validation(guess)
-        result = self.wc.check_guess(guess)
+        resulted_mask = self.wc.check_guess(guess)
         self.attempts -= 1
-        return result
+        return resulted_mask
