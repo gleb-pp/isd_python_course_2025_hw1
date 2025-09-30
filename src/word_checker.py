@@ -4,6 +4,8 @@ from src.exceptions import FormatError, UnknownWordError, WordLengthError
 
 
 class WordChecker:
+    """Class for checking the guessed words."""
+
     def __init__(self,
                  correct_word : str,
                  word_list : list[str],
@@ -13,6 +15,7 @@ class WordChecker:
         self.word_len = word_len
 
     def assert_format_validation(self, word: str) -> None:
+        """Check if the word in in the correct format."""
         word = word.strip().lower()
         if len(word) != self.word_len:
             raise WordLengthError(self.word_len)
@@ -22,7 +25,10 @@ class WordChecker:
             raise UnknownWordError
 
     def check_guess(self, guess: str) -> str:
+        """Check the guessed word against the correct word.
 
+        Returns a string with the masked result.
+        """
         res = ""
         guess = guess.strip().lower()
         for i in range(self.word_len):

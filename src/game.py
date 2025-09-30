@@ -6,17 +6,21 @@ from src.words import WORDS
 
 
 class Game:
+    """Class for managing the game logic and state."""
+
     def __init__(self, word_len: int = 5, max_attempts: int = 6) -> None:
         self.word_len = word_len
         self.max_attempts = max_attempts
         self.attempts = max_attempts
 
     def generate_word(self) -> None:
+        """Generate a random word from the word list."""
         words = [word for word in WORDS if len(word) == self.word_len]
         self.word = choice(words)
         self.wc = WordChecker(self.word, words, self.word_len)
 
     def guess(self, guess: str) -> str:
+        """Process a guessed word and return the masked result."""
         if self.attempts <= 0:
             raise NoAttemptsLeftError
         self.wc.assert_format_validation(guess)

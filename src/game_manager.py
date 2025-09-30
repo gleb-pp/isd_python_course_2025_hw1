@@ -3,10 +3,13 @@ from src.game import Game
 
 
 class GameManager:
+    """Class for managing the game flow."""
+
     def __init__(self, word_len: int = 5, max_attempts : int = 6) -> None:
         self.game = Game(word_len, max_attempts)
 
     def play(self) -> None:
+        """Start the game loop."""
         self.game.generate_word()
         print(
             f"Добро пожаловать в InnoWordle! У вас есть {self.game.max_attempts} "
