@@ -1,6 +1,6 @@
 from src.exceptions import (
     FormatError,
-    NoAttemptsLeftError,
+    GameFinishedError,
     UnknownWordError,
     WordLengthError,
 )
@@ -15,25 +15,31 @@ class GameManager:
 
     def play(self) -> None:
         """Start the game loop."""
-        self.game_engine.generate_word()
         print(
             f"Добро пожаловать в InnoWordle! У вас есть "
             f"{self.game_engine.max_attempts} попыток, чтобы отдагать "
             f"слово длиной в {self.game_engine.word_len} букв."
         )
-        while self.game_engine.attempts > 0:
+        while True:
             guess = input(
                 f"Введите слово (осталось попыток: {self.game_engine.attempts}): "
             )
+
+            # process the guess
             try:
                 resulted_mask = self.game_engine.guess(guess)
                 print(resulted_mask)
-                if guess.strip().lower() == self.game_engine.word:
-                    print("Вы угадали слово!")
-                    return
             except (WordLengthError, FormatError, UnknownWordError) as e:
                 print(str(e))
-            except NoAttemptsLeftError:
-                print(f"Вы не угадали слово '{self.game_engine.word}'")
+            except GameFinishedError:
+                print(f"Игра завершена. Загаданное слово: '{self.game_engine.word}'")
                 return
-        print(f"Вы не угадали слово '{self.game_engine.word}'")
+
+            # check game status
+            match self.game_engine.game_status:
+                case self.game_engine.GameStatus.LOSE:
+                    print(f"Вы не угадали слово '{self.game_engine.word}'")
+                    return
+                case self.game_engine.GameStatus.WIN:
+                    print("Вы угадали слово!")
+                    return

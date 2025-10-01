@@ -13,7 +13,7 @@ class WordChecker:
         self,
         correct_word: str,
         word_list: list[str],
-        word_len: int | None,
+        word_len: int | None = DEFAULT_WORD_LEN,
     ) -> None:
         self.correct_word = correct_word.strip().lower()
         self.word_list = word_list

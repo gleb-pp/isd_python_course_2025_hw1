@@ -19,8 +19,8 @@ class UnknownWordError(ValueError):
         super().__init__("Слова нет в списке допустимых слов")
 
 
-class NoAttemptsLeftError(ValueError):
-    """Exception raised when there are no attempts left."""
+class GameFinishedError(ValueError):
+    """Exception raised when the game is already finished."""
 
     def __init__(self) -> None:
-        super().__init__("Попытки закончились.")
+        super().__init__("Игра завершена.")

@@ -11,7 +11,8 @@ class TestGameManager:
     @pytest.fixture(autouse=True)
     def setup_game_manager(self) -> None:
         """Fixture for creating a GameManager instance."""
-        self.game_manager = GameManager()
+        with patch("src.game_engine.choice", return_value="книга"):
+            self.game_manager = GameManager()
 
     def test_game_manager_init(self) -> None:
         """Check the initialization of GameManager."""
@@ -28,8 +29,7 @@ class TestGameManager:
         """Check the winning scenario."""
         with patch("builtins.input", side_effect=["книга"]), patch(
             "builtins.print"
-        ) as mock_print, patch("src.game_engine.choice", return_value="книга"):
-            self.game_manager.game_engine.generate_word()
+        ) as mock_print:
             self.game_manager.play()
             mock_print.assert_any_call("Вы угадали слово!")
 
@@ -37,8 +37,7 @@ class TestGameManager:
         """Check the losing scenario."""
         with patch("builtins.input", side_effect=["киоск"] * 7), patch(
             "builtins.print"
-        ) as mock_print, patch("src.game_engine.choice", return_value="книга"):
-            self.game_manager.game_engine.generate_word()
+        ) as mock_print:
             self.game_manager.play()
             mock_print.assert_any_call("Вы не угадали слово 'книга'")
 
@@ -46,10 +45,7 @@ class TestGameManager:
         """Check the handling of invalid inputs."""
         with patch(
             "builtins.input", side_effect=["кит", "kiosk", "ппппп", "книга"]
-        ), patch("builtins.print") as mock_print, patch(
-            "src.game_engine.choice", return_value="книга"
-        ):
-            self.game_manager.game_engine.generate_word()
+        ), patch("builtins.print") as mock_print:
             self.game_manager.play()
             mock_print.assert_any_call("Слово должно состоять ровно из 5 букв")
             mock_print.assert_any_call("Слово должно состоять только из русских букв")
