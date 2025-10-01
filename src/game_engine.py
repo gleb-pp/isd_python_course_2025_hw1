@@ -30,6 +30,7 @@ class GameEngine:
         )
         self.attempts = self.max_attempts
         self.game_status = self.GameStatus.ONGOING
+        self._generate_word()
 
     def _generate_word(self) -> None:
         """Generate a random word from the word list."""
