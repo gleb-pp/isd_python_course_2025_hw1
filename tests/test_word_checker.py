@@ -33,7 +33,7 @@ class TestWordChecker:
         ],
     )
     def test__assert_format_validation(
-        self, word: str, expected_exception: Exception | None
+        self, word: str, expected_exception: type[Exception] | None
     ) -> None:
         """Check word format validation for various cases."""
         if expected_exception:
