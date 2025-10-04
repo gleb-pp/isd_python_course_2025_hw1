@@ -21,18 +21,20 @@ class TestWordChecker:
         assert self.word_checker.correct_word == "книга"
         assert self.word_checker.word_len == self.word_checker.DEFAULT_WORD_LEN
         assert self.word_checker.word_list == ["книга", "киоск", "шторм", "гонка"]
-    
+
     @pytest.mark.parametrize(
-        "word, expected_exception",
+        ("word", "expected_exception"),
         [
-            ("киоск", None),                     # valid word
-            ("кит", WordLengthError),            # too short
-            ("корпорация", WordLengthError),     # too long
-            ("plate", FormatError),              # invalid chars
-            ("абвгд", UnknownWordError),         # unknown word
+            ("киоск", None),
+            ("кит", WordLengthError),
+            ("корпорация", WordLengthError),
+            ("plate", FormatError),
+            ("абвгд", UnknownWordError),
         ],
     )
-    def test__assert_format_validation(self, word, expected_exception):
+    def test__assert_format_validation(
+        self, word: str, expected_exception: Exception | None
+    ) -> None:
         """Check word format validation for various cases."""
         if expected_exception:
             with pytest.raises(expected_exception):
@@ -41,14 +43,14 @@ class TestWordChecker:
             self.word_checker.assert_format_validation(word)
 
     @pytest.mark.parametrize(
-        "word, expected_mask",
+        ("word", "expected_mask"),
         [
-            ("книга", "к н и г а "),        # correct word
-            ("гонка", "+г+ * +н+ +к+ а "),  # partially correct word
-            ("шторм", "* * * * * ")         # fully incorrect word
+            ("книга", "к н и г а "),
+            ("гонка", "+г+ * +н+ +к+ а "),
+            ("шторм", "* * * * * "),
         ],
     )
-    def test__check_guess(self, word, expected_mask) -> None:
+    def test__check_guess(self, word: str, expected_mask: str) -> None:
         """Check the resulting mask of different input words."""
         resulted_mask = self.word_checker.check_guess(word)
         assert resulted_mask == expected_mask

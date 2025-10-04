@@ -3,7 +3,7 @@ from unittest.mock import patch
 import pytest
 
 from src.exceptions import GameFinishedError
-from src.game_engine import GameEngine
+from src.game.engine import GameEngine
 from src.word_checker import WordChecker
 
 
@@ -13,7 +13,7 @@ class TestGameEngine:
     @pytest.fixture(autouse=True)
     def setup_game_engine(self) -> None:
         """Fixture for creating a GameEngine instance."""
-        with patch("src.game_engine.choice", return_value="книга"):
+        with patch("src.game.engine.choice", return_value="книга"):
             self.game_engine = GameEngine()
 
     def test__game_engine_init(self) -> None:

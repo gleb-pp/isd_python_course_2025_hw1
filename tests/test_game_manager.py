@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 import pytest
 
-from src.game_manager import GameManager
+from src.game.manager import GameManager
 
 
 class TestGameManager:
@@ -11,7 +11,7 @@ class TestGameManager:
     @pytest.fixture(autouse=True)
     def setup_game_manager(self) -> None:
         """Fixture for creating a GameManager instance."""
-        with patch("src.game_engine.choice", return_value="книга"):
+        with patch("src.game.engine.choice", return_value="книга"):
             self.game_manager = GameManager()
 
     def test__game_manager_init(self) -> None:

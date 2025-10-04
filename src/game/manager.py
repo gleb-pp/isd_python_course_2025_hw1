@@ -4,7 +4,7 @@ from src.exceptions import (
     UnknownWordError,
     WordLengthError,
 )
-from src.game_engine import GameEngine
+from src.game.engine import GameEngine
 
 
 class GameManager:
