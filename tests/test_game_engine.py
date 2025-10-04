@@ -16,7 +16,7 @@ class TestGameEngine:
         with patch("src.game_engine.choice", return_value="книга"):
             self.game_engine = GameEngine()
 
-    def test_game_engine_init(self) -> None:
+    def test__game_engine_init(self) -> None:
         """Check the initial parameters of the GameEngine class."""
         assert self.game_engine.word_len == self.game_engine.DEFAULT_WORD_LEN
         assert self.game_engine.max_attempts == self.game_engine.DEFAULT_MAX_ATTEMPTS
@@ -25,19 +25,19 @@ class TestGameEngine:
         assert isinstance(self.game_engine.word_checker, WordChecker)
         assert self.game_engine.word_checker.correct_word == "книга"
 
-    def test_guess_valid_word(self) -> None:
+    def test__guess_valid_word(self) -> None:
         """Check the function guess with a valid word."""
         resulted_mask = self.game_engine.guess("гонка")
         assert self.game_engine.attempts == self.game_engine.DEFAULT_MAX_ATTEMPTS - 1
         assert resulted_mask == "+г+ * +н+ +к+ а "
 
-    def test_guess_no_attempts_left(self) -> None:
+    def test__guess_no_attempts_left(self) -> None:
         """Check that GameFinishedError is raised when no attempts are left."""
         self.game_engine.game_status = self.game_engine.GameStatus.LOSE
         with pytest.raises(GameFinishedError):
             self.game_engine.guess("книга")
 
-    def test_guess_calls_word_checker(self) -> None:
+    def test__guess_calls_word_checker(self) -> None:
         """Check that guess calls WordChecker methods."""
         with patch.object(
             self.game_engine.word_checker, "assert_format_validation"
