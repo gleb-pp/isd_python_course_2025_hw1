@@ -36,7 +36,7 @@ class GameEngine:
         """Generate a random word from the word list."""
         words = [word for word in WORDS if len(word) == self.word_len]
         self.word = choice(words)
-        self.wc = WordChecker(self.word, words, self.word_len)
+        self.word_checker = WordChecker(self.word, words, self.word_len)
 
     def guess(self, guess: str) -> str:
         """Process a guessed word and return the masked result."""
@@ -45,8 +45,8 @@ class GameEngine:
             raise GameFinishedError
 
         # validate and check the guess
-        self.wc.assert_format_validation(guess)
-        resulted_mask = self.wc.check_guess(guess)
+        self.word_checker.assert_format_validation(guess)
+        resulted_mask = self.word_checker.check_guess(guess)
         self.attempts -= 1
 
         # update game status

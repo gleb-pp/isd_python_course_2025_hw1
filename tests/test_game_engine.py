@@ -22,8 +22,8 @@ class TestGameEngine:
         assert self.game_engine.max_attempts == self.game_engine.DEFAULT_MAX_ATTEMPTS
         assert self.game_engine.attempts == self.game_engine.DEFAULT_MAX_ATTEMPTS
         assert self.game_engine.word == "книга"
-        assert isinstance(self.game_engine.wc, WordChecker)
-        assert self.game_engine.wc.correct_word == "книга"
+        assert isinstance(self.game_engine.word_checker, WordChecker)
+        assert self.game_engine.word_checker.correct_word == "книга"
 
     def test_guess_valid_word(self) -> None:
         """Check the function guess with a valid word."""
@@ -40,9 +40,9 @@ class TestGameEngine:
     def test_guess_calls_word_checker(self) -> None:
         """Check that guess calls WordChecker methods."""
         with patch.object(
-            self.game_engine.wc, "assert_format_validation"
+            self.game_engine.word_checker, "assert_format_validation"
         ) as mock_validate, patch.object(
-            self.game_engine.wc, "check_guess", return_value="* * * * *"
+            self.game_engine.word_checker, "check_guess", return_value="* * * * *"
         ) as mock_check:
             self.game_engine.guess("гонка")
             mock_validate.assert_called_once_with("гонка")
